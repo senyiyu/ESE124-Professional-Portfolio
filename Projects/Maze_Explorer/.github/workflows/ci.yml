@@ -1,0 +1,28 @@
+# Part A autograder: runs ./grade.sh on every push.
+# See your score: your repo -> Actions tab -> newest "Part A tests" run -> Summary.
+# Part B is not tested here (everyone builds something different): test it yourself.
+# E1 badge for your README:
+# ![Part A tests](https://github.com/<owner>/<repo>/actions/workflows/ci.yml/badge.svg)
+name: Part A tests
+on: [push, workflow_dispatch]
+jobs:
+  part-a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run ./grade.sh (Part A)
+        run: |
+          chmod +x grade.sh
+          set -o pipefail
+          make test
+          ./grade.sh 2>&1 | tee grade_output.txt
+      - name: Show the score on the Summary page
+        if: always()
+        run: |
+          {
+            echo "## Part A: $(grep 'SCORE:' grade_output.txt || echo 'did not finish')"
+            echo
+            echo '```'
+            cat grade_output.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
