@@ -14,12 +14,12 @@ Additionally, this project includes random maze generation, live visualization, 
 **What I did:** I implemented a Queue using a circular array and a Stack using a dynamically array. 
 Both data structures support dynamic resizing, allowing their capacity to increase when they become full. 
 I also worked on the maze searching algorithms, including BFS and DFS, and implemented features in the game mode, such as player movement, score tracking, and random starting positions.
-Finally, I tested and debugged the program to improve its reliability and ensure that it could be compiled using both GCC and Clang without warnings.
+
 
 **What I learned:** Through this project, I learned how to organize a large C program into separate source and header files, making the code easier to maintain and debug. 
 I also improved my understanding of pointers, memory management, and error handling. 
 For example, I used memory safety tools to check for memory leaks and invalid memory access. 
-Additionally, I gained practical experience using GitHub for version control and Makefiles to automate the compilation and testing process.
+
 
 **How to run it:** 
 The program supports maze dimensions of up to 1000 × 1000, allowing users to explore and solve mazes containing up to one million cells. 
