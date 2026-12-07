@@ -33,41 +33,57 @@ GIVEN maze files: m1_small.txt, m2_loops.txt, m3_no_exit.txt, m4_ragged.txt, m5_
 
 If users just want to see the result, you can type (bfs for m1_small.txt):
 
+```bash 
 ./maze bfs mazes/m1_small.txt
+```
 
 The above command use the Breadth-First Searchh (BFS) algorithm to find the exit of m1_small.txt and display the search result. You can replace bfs with dfs to use the Depth-First search algorithm or replace m1_small. txt with another provided mzae file to test different maze layouts. 
 
 if users want to see single steps for the search, you can type (for m1_small.txt with bfs search):
 
+```bash 
 ./maze bfs mazes/m1_small.txt --trace
-
+```
 
 Also if users want to compare the performance of BFS and DFS, they can type (For m1_small.txt ):
 
+```bash 
 ./maze compare mazes/m1_small.txt
+```
 
-NOTE:* is the wall, o is the path or visited cells based on the algorithm, S is the start point,  X is the current position, #1-9 is the collectible points, ' ' represents an empty cell and E is the exit. m5_bad.txt and m3_no_exit.txt are used to test the program's error handling and its ability to handle mazes without a valid exit. m4_ragged.txt tests how the program handles uneven row lengths by padding shorter rows with walls.
+NOTE:* is the wall, o is the path or visited cells based on the algorithm, 
+S is the start point,  
+X is the current position, #1-9 is the collectible points, 
+' ' represents an empty cell and E is the exit.
+m5_bad.txt and m3_no_exit.txt are used to test the program's error handling and its ability to handle mazes without a valid exit. m4_ragged.txt tests how the program handles uneven row lengths by padding shorter rows with walls.
 
 
 
 ### PLAY MODE
 If users want to manually explore a specifc maze in play mode with defult time limit (60s), they can type (for m1_small.txt):
-
+```bash 
 ./maze play mazes/m1_small.txt
+```
 
 In play mode, users can control their movement using the arrow keys or WASD and collect points while exploring the maze. The goal is to reach the exit within 60 seconds. The program displays the current score and remaining time during the game. Users can also press q to quit the game. When the game ends, the program displays the final score, the total number of moves, and the time used.
 
 If users want to manually explore a specifc maze in play mode with a custom time limit, they can type (for m1_small.txt):
 
+```bash 
 ./maze play mazes/m1_small.txt --time 120
+```
 
 If users want to manually explore a specifc maze in play mode with a custom stating position, they can type (for m1_small.txt):
 
+```bash  
 ./maze play mazes/m1_small.txt --start 1,1
+```
 
 If users want to manually explore a specifc maze in play mode with a random seed, they can type (for m1_small.txt and seed 10):
 
+```bash 
 ./maze play mazes/m1_small.txt --seed 10
+```
 
 (This command uses a fixed random seed to generate the same starting position each time in the same runtime environment.)
 
@@ -79,10 +95,12 @@ If users want to manually explore a specifc maze in play mode with a random seed
 ### 3. unit testing
 
 If users want to check all the given maze automatically 
-                          
+
+```bash                          
 make
 make test
 make grade
+```
 
 - make: Compiles the program
 - make test: runs unit tests for check queue and stack 
@@ -93,8 +111,10 @@ When users push the code to GitHub, GitHub Actions automatically runs the config
 ### 4. Zero Warning builds
 If users want to check whether the program can be compiled without warnings using different C compilers, they can type:
 
+```bash
 make gcc
 make clang
+```
 
 - make gcc: Compiles the program using GCC.
 - make clang: Compiles the program using Clang.
@@ -102,15 +122,19 @@ make clang
 ### 5. Memory leak
 If users want to check memory leak, they can type:
 
+```bash
 make asan
+```
 
 This command uses AddressSanitizer and UndefinedBehaviorSanitizer to help detect memory-related issues
 
 ### 6. Live Visualization
 If users want to visualize the search process step by step, they can type(for m1_small.txt for bfs):
 
+```bash
 make r6
 ./part_b/visualize bfs mazes/m1_small.txt
+```
 
 - make r6 :Compiles the live visualization program.
 - ./part_b/visualize bfs mazes/m1_small.txt: Displays the BFS search process in real time.
@@ -123,11 +147,13 @@ make r6
 ### 7. Random maze generator
 If users want to generate a random maze, they can type (11 rows, 15 columns , and seed 42):
 
+```bash
 make
 ./maze gen 11 15 42
 ./maze gen 11 15 42 | Set-Content -Encoding ascii part_b/generated.txt
 ./maze gen 11 15 42 > part_b/generated.txt
 ./maze bfs part_b/generated.txt
+```
 
 - ./maze gen 11 15 42 : Generates and displays a random maze with 11 rows, 15 columns, and a random seed of 42.
 - ./maze gen 11 15 42 | Set-Content -Encoding ascii part_b/generated.txt :Generates a random maze and saves it as an ASCII text file in Windows PowerShell.
