@@ -1,7 +1,7 @@
 # ESE 124 Professional Portfolio
 
 ## About me
-*Last updated: December 4, 2026*
+*Last updated: December 7, 2026*
 
 My name is Senyi Yu. I am currently a junior majoring in Electrical Engineering at Stony Brook University. I am interested in power electronics, circuit design, and C programming.
 
